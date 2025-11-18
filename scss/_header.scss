@@ -1,0 +1,36 @@
+// ===========================
+// HEADER
+// ===========================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+header {
+    background-color: $color-primary;
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    .container {
+        @include flex(space-between, center);
+        padding: $spacing-sm 0;
+    }
+}
+
+.menu {
+    @include flex();
+
+    li {
+        font-weight: $font-weight-bold;
+        margin-left: $spacing-md;
+
+        a {
+            color: $color-text-light;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+
+            &:hover {
+                opacity: 0.8;
+            }
+        }
+    }
+}

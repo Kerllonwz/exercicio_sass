@@ -1,0 +1,42 @@
+// ===========================
+// PRODUCTS SECTION
+// ===========================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+section {
+    padding: $spacing-xl 0;
+}
+
+.products {
+    margin-top: $spacing-lg;
+    display: grid;
+    grid-template-columns: repeat(3, 32.66%);
+    column-gap: 1%;
+    row-gap: 4%;
+    width: 100%;
+
+    @include responsive(tablet) {
+        grid-template-columns: repeat(2, 48.5%);
+        column-gap: 3%;
+    }
+
+    @include responsive(mobile) {
+        display: block;
+    }
+}
+
+.product-item {
+    @include responsive(mobile) {
+        margin-bottom: 32px;
+    }
+
+    img {
+        width: 100%;
+        border-radius: $border-radius-md;
+    }
+}
+
+.product-button {
+    @include button($color-secondary, $color-secondary-hover);
+}

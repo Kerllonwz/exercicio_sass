@@ -1,0 +1,15 @@
+// ===========================
+// CONTAINER
+// ===========================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+    max-width: $container-max-width;
+    width: 100%;
+    margin: 0 auto;
+
+    @include responsive(tablet) {
+        max-width: $container-max-width-tablet;
+    }
+}

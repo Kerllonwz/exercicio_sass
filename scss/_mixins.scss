@@ -1,0 +1,45 @@
+// ===========================
+// MIXIN PARA MEDIA QUERIES
+// ===========================
+@use 'variables' as *;
+
+@mixin responsive($breakpoint) {
+    @if $breakpoint == tablet {
+        @media screen and (max-width: $breakpoint-tablet) {
+            @content;
+        }
+    } @else if $breakpoint == mobile {
+        @media screen and (max-width: $breakpoint-mobile) {
+            @content;
+        }
+    }
+}
+
+// ===========================
+// MIXIN PARA BOTÕES
+// ===========================
+@mixin button($bg-color, $hover-color) {
+    display: block;
+    background-color: $bg-color;
+    color: $color-text-light;
+    text-align: center;
+    padding: $spacing-xs 0;
+    border-radius: $border-radius-sm;
+    margin-top: $spacing-xs;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: $hover-color;
+    }
+}
+
+// ===========================
+// MIXIN PARA FLEXBOX
+// ===========================
+@mixin flex($justify: flex-start, $align: stretch, $direction: row) {
+    display: flex;
+    justify-content: $justify;
+    align-items: $align;
+    flex-direction: $direction;
+}
